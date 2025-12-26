@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 4‑Month Anniversary 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .card {
+      background: rgba(0,0,0,0.45);
+      border-radius: 26px;
+      padding: 34px;
+      max-width: 560px;
+      width: 92%;
+      text-align: center;
+      box-shadow: 0 25px 45px rgba(0,0,0,0.35);
+      animation: fadeIn 1.5s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    h1 { font-size: 2.1rem; margin-bottom: 14px; }
+    p { font-size: 1.08rem; line-height: 1.65; white-space: pre-line; }
+    .choices button {
+      display: block;
+      width: 100%;
+      margin: 12px 0;
+      padding: 13px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 14px;
+      background: #f472b6;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .choices button:hover {
+      transform: scale(1.04);
+      background: #ec4899;
+    }
+    .next { background: #a855f7; margin-top: 18px; }
+    .lock-section, .intro-section {
+      background: rgba(0,0,0,0.35);
+      padding: 20px;
+      border-radius: 20px;
+    }
+    .lock-message { font-size: 1.1rem; color: #fbcfe8; white-space: pre-line; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(15px);} to { opacity: 1; transform: translateY(0);} }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="lock-section" id="lockSection">
+      <div class="lock-message">🔒 This surprise unlocks on
+December 26, 2025 at 12:00 AM
+(Arizona / Mountain Time) 💖</div>
+    </div>
+
+    <div class="intro-section" id="mainContent" style="display:none;">
+      <h1 id="title">💖 HAPPY 4‑MONTH ANNIVERSARY</h1>
+      <p id="text">December 26, 2025
+
+Hi my love.
+
+This isn’t just a message.
+It’s a journey — one only you can finish.
+
+Five moments.
+Five pieces of us.
+
+Ready? 💕</p>
+      <div class="choices" id="choices">
+        <button id="startBtn">👉 Begin the Hunt</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const unlockTime = new Date('2025-12-26T00:00:00-07:00'); // Arizona time
+      const lockSection = document.getElementById('lockSection');
+      const mainContent = document.getElementById('mainContent');
+      const startBtn = document.getElementById('startBtn');
+      let stage = 0;
+
+      const stages = [
+        {
+          title: "🔐 The Beginning",
+          text: "Before everything else,\nbefore feelings had names,\nbefore we knew what we’d become…\n\nWhere did we first see each other?",
+          choices: ["Instagram", "Omegle", "TikTok", "A group chat"],
+          message: "That screen changed my life forever.\n\nOut of everyone in the world,\nthat random moment brought me you.\n\nI didn’t know it then,\nbut that was the day I met\nthe girl who would become my girlfriend,\nmy comfort,\nmy favorite person."
+        },
+        {
+          title: "🌌 Effortless",
+          text: "From that day on,\nwe didn’t drift apart…\n\nWe chose each other again and again.\n\nWhat did we do almost every single day after we met?",
+          choices: ["Text once in a while", "Play games only", "Call / Talk / FaceTime", "Drift apart"],
+          message: "Every call felt natural.\n\nLike we had known each other for years,\neven though it had barely been days.\n\nTalking to you never felt forced —\nit felt like home.\n\nThat’s when I knew\nyou were special. 💗"
+        },
+        {
+          title: "🌷 Us Against Everything",
+          text: "Things didn’t happen perfectly.\nLife never does.\n\nBut somehow,\neven the unexpected worked out.\n\nWhat did we do together — no matter what?",
+          choices: ["Give up", "Walk away", "Stayed together / Chose each other", "Pretend it didn’t matter"],
+          message: "Even when things didn’t go as planned,\nwe stayed strong.\n\nWe didn’t break —\nwe grew closer.\n\nBecause with you,\nI don’t fear the future.\n\nI’m excited for it. 🌅"
+        },
+        {
+          title: "🎉 Open Your Gift",
+          text: "One last thing…",
+          choices: ["💝 Open Your Anniversary Message"],
+          message: `Happy 4 months, my love.\n\nI will never forget the day we met on Omegle,\nbecause that was the day my life changed completely.\n\nThat was the day I met the girl\nI never could’ve imagined I’d be lucky enough to date.\n\nI can’t tell you how happy I am to have you.\nHow grateful I am that you chose me.\n\nYou gave me something I didn’t even realize\nI had been missing my whole life —\nhope, love, and a reason to keep going.\n\nBecause of you,\nI’m on a better path than I ever planned,\nand this time…\nit’s not just for me.\n\nIt’s for us.\n\nI love you so much, baby.\nAlways. 💖`
+        }
+      ];
+
+      function renderStage() {
+        const s = stages[stage];
+        document.getElementById('title').textContent = s.title;
+        document.getElementById('text').textContent = s.text;
+        const choicesEl = document.getElementById('choices');
+        choicesEl.innerHTML = '';
+        s.choices.forEach(choice => {
+          const btn = document.createElement('button');
+          btn.textContent = choice;
+          btn.addEventListener('click', showMessage);
+          choicesEl.appendChild(btn);
+        });
+      }
+
+      function showMessage() {
+        const s = stages[stage];
+        document.getElementById('text').textContent = s.message;
+        const choicesEl = document.getElementById('choices');
+        choicesEl.innerHTML = '';
+        const nextBtn = document.createElement('button');
+        nextBtn.textContent = stage === stages.length - 1 ? '💖 The End 💖' : '✨ Continue';
+        nextBtn.className = 'next';
+        nextBtn.addEventListener('click', () => {
+          stage++;
+          if (stage < stages.length) renderStage();
+        });
+        choicesEl.appendChild(nextBtn);
+      }
+
+      function checkUnlock() {
+        const now = new Date();
+        if (now >= unlockTime) {
+          lockSection.style.display = 'none';
+          mainContent.style.display = 'block';
+        } else {
+          setTimeout(checkUnlock, 1000); // check every second
+        }
+      }
+
+      checkUnlock();
+    });
+  </script>
+</body>
+</html>
